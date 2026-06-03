@@ -1,0 +1,11 @@
+[project]
+name = "minitodo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.0.6",
+    "django-silk>=5.5.0",
+    "psycopg>=3.3.4",
+]
