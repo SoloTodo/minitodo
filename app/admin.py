@@ -1,9 +1,9 @@
 from django.contrib import admin
-from app.models import Brand, Category, Product
+from app.models import Category, Product, Publication
 
-@admin.register(Brand)
-class BrandModelAdmin(admin.ModelAdmin):
-    list_display = ['name']
+@admin.register(Publication)
+class PublicationModelAdmin(admin.ModelAdmin):
+    list_display = ['product', 'store_name', 'price']
 
 
 @admin.register(Category)
@@ -12,5 +12,5 @@ class CategoryModelAdmin(admin.ModelAdmin):
 
 
 @admin.register(Product)
-class CategoryModelAdmin(admin.ModelAdmin):
-    list_display = ['name', 'brand', 'category']
+class ProductModelAdmin(admin.ModelAdmin):
+    list_display = ['name', 'category']

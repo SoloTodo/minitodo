@@ -3,9 +3,7 @@ from django.http import JsonResponse
 from app.models import Product
 
 def list(request):
-    products = Product.objects.filter(category=1).order_by('best_price')
-
-    count = products.count()
+    products = Product.objects.filter(category=1).order_by('best_price').select_related('brand', 'category')
 
     json_response = []
     for product in products[:100]:
@@ -18,6 +16,6 @@ def list(request):
 
 
     return JsonResponse({
-        "count": count,
+        "count": products.count(),
         "result": json_response
     })

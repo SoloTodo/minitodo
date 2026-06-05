@@ -40,6 +40,8 @@ MIDDLEWARE = [
     "silk.middleware.SilkyMiddleware",
 ]
 
+SILKY_ANALYZE_QUERIES = True
+
 ROOT_URLCONF = "minitodo.urls"
 
 TEMPLATES = [
