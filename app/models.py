@@ -6,20 +6,12 @@ class Category(models.Model):
     def __str__(self):
         return self.name
 
-
 class Product(models.Model):
     name = models.CharField()
     category = models.ForeignKey(Category, on_delete=models.PROTECT)
+    best_price = models.IntegerField()
+    best_price_indexed = models.IntegerField(db_index=True)
     long_description = models.TextField()
 
-    def __str__(self):
+    def __str__(self):  
         return self.name
-
-
-class Publication(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.PROTECT)
-    store_name = models.CharField()
-    price = models.IntegerField()
-
-    def __str__(self):
-        return f'{self.product} - {self.store_name}'

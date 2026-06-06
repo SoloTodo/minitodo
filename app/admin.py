@@ -1,10 +1,5 @@
 from django.contrib import admin
-from app.models import Category, Product, Publication
-
-@admin.register(Publication)
-class PublicationModelAdmin(admin.ModelAdmin):
-    list_display = ['product', 'store_name', 'price']
-
+from app.models import Category, Product
 
 @admin.register(Category)
 class CategoryModelAdmin(admin.ModelAdmin):
